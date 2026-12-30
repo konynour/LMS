@@ -1,0 +1,8 @@
+<html>
+
+    <title>Admin Dashboard</title>
+<body>
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, Admin!</p>
+</body>
+</html>
