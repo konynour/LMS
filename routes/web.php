@@ -16,10 +16,13 @@ Route::get('/dashboard', function () {
 
 
 
-Route::get('/admin/dashboard', [AdminController::class, 'AdminDashboard'])->name('admin.dashboard');
+Route::get('/admin/dashboard', [AdminController::class, 'AdminDashboard'])
+    ->middleware('auth')
+    ->name('admin.dashboard');
 
-Route::get('/instructor/dashboard', [InstructorController::class, 'InstructorDashboard'])->name('instructor.dashboard');
-
+Route::get('/instructor/dashboard', [InstructorController::class, 'InstructorDashboard'])
+    ->middleware('auth')
+    ->name('instructor.dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

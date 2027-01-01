@@ -28,17 +28,13 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $url = '/dashboard';
-
         if ($request->user()->role === 'admin') {
-            $url = '/admin/dashboard';
+            return redirect()->route('admin.dashboard');
         } elseif ($request->user()->role === 'instructor') {
-            $url = '/instructor/dashboard';
-        } elseif ($request->user()->role === 'user') {
-            $url = '/dashboard';
+            return redirect()->route('instructor.dashboard');
         }
 
-        return redirect($url);
+        return redirect()->route('dashboard');
     }
 
     /**
